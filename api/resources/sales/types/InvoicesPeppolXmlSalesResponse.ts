@@ -4,6 +4,7 @@ export interface InvoicesPeppolXmlSalesResponse {
     fileName: string;
     contentType: string;
     data: string;
+    sha256: string;
     senderId: string;
     receiverId: string;
 }

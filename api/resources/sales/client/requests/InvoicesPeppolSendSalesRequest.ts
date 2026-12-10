@@ -8,4 +8,6 @@
  */
 export interface InvoicesPeppolSendSalesRequest {
     id: string;
+    /** The `sha256` that `sales/invoices/peppol-xml` returned for the approved file, as 64 hexadecimal characters */
+    expectedSha256?: string;
 }
