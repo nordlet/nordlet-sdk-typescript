@@ -36,6 +36,7 @@ export interface ItemsCreateCatalogResponse {
     isFreePrice: boolean;
     externalId: string | null;
     isReturnable: boolean;
+    plAnnex15: boolean;
     commentRequired: boolean;
     priceFrom: string | null;
     priceTo: string | null;

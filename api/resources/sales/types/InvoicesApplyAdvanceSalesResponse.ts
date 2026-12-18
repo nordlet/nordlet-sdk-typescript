@@ -47,6 +47,8 @@ export interface InvoicesApplyAdvanceSalesResponse {
     seriesLabel: string | null;
     discountPercent: string;
     orderNumber: string | null;
+    /** The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422). */
+    advanceOrder: InvoicesApplyAdvanceSalesResponse.AdvanceOrder | null;
     issuedByName: string | null;
     issuedByTitle: string | null;
     receivedByName: string | null;
@@ -122,6 +124,31 @@ export namespace InvoicesApplyAdvanceSalesResponse {
         SmeExempt: "sme_exempt",
     } as const;
     export type VatScheme = (typeof VatScheme)[keyof typeof VatScheme];
+
+    /**
+     * The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    export interface AdvanceOrder {
+        lines: AdvanceOrder.Lines.Item[];
+    }
+
+    export namespace AdvanceOrder {
+        export type Lines = Lines.Item[];
+
+        export namespace Lines {
+            export interface Item {
+                description: string;
+                unit?: string | undefined;
+                quantity?: string | undefined;
+                unitPriceExclVat?: string | undefined;
+                netAmount: string;
+                vatAmount: string;
+                vatClassifierCode?: string | undefined;
+                vatRatePercent?: string | undefined;
+            }
+        }
+    }
+
     export type Lines = Lines.Item[];
 
     export namespace Lines {

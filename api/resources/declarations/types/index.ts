@@ -102,6 +102,7 @@ export * from "./PlJpkV7MGenerateDeclarationsResponse.js";
 export * from "./PlKsefReceiptDeclarationsResponse.js";
 export * from "./PlKsefReceivedFetchDeclarationsResponse.js";
 export * from "./PlKsefReceivedListDeclarationsResponse.js";
+export * from "./PlKsefReceivedSyncDeclarationsResponse.js";
 export * from "./PlPit11GenerateDeclarationsResponse.js";
 export * from "./PlVatUeGenerateDeclarationsResponse.js";
 export * from "./PlZusDraComputeDeclarationsResponse.js";

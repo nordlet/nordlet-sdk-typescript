@@ -49,6 +49,8 @@ export interface InvoicesCreateSalesRequest {
     salesTaxJurisdiction?: string;
     /** Where the goods or services are delivered, when not at the customer's address; it decides the state of the sales tax when `salesTaxJurisdiction` is not given. */
     deliveryAddress?: InvoicesCreateSalesRequest.DeliveryAddress;
+    /** The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422). */
+    advanceOrder?: InvoicesCreateSalesRequest.AdvanceOrder;
     lines: InvoicesCreateSalesRequest.Lines.Item[];
 }
 
@@ -121,6 +123,30 @@ export namespace InvoicesCreateSalesRequest {
         countryCode?: string | undefined;
         /** ISO 3166-2 code of the state, province or UK nation, such as US-CA or GB-SCT */
         subdivision?: string | undefined;
+    }
+
+    /**
+     * The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    export interface AdvanceOrder {
+        lines: AdvanceOrder.Lines.Item[];
+    }
+
+    export namespace AdvanceOrder {
+        export type Lines = Lines.Item[];
+
+        export namespace Lines {
+            export interface Item {
+                description: string;
+                unit?: string | undefined;
+                quantity?: string | undefined;
+                unitPriceExclVat?: string | undefined;
+                netAmount: string;
+                vatAmount: string;
+                vatClassifierCode?: string | undefined;
+                vatRatePercent?: string | undefined;
+            }
+        }
     }
 
     export type Lines = Lines.Item[];

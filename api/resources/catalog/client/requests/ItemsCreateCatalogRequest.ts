@@ -42,6 +42,8 @@ export interface ItemsCreateCatalogRequest {
     isFreePrice?: boolean;
     externalId?: string;
     isReturnable?: boolean;
+    /** True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A) */
+    plAnnex15?: boolean;
     commentRequired?: boolean;
     priceFrom?: string;
     priceTo?: string;

@@ -50,6 +50,7 @@ export namespace ItemsListCatalogResponse {
             isFreePrice: boolean;
             externalId: string | null;
             isReturnable: boolean;
+            plAnnex15: boolean;
             commentRequired: boolean;
             priceFrom: string | null;
             priceTo: string | null;

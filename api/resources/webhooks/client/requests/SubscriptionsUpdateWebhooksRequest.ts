@@ -21,6 +21,7 @@ export namespace SubscriptionsUpdateWebhooksRequest {
         export const Item = {
             AgreementInvoiceGenerated: "agreement.invoice_generated",
             BankFeedSynced: "bank_feed.synced",
+            DocumentCaptureKsefReceived: "document_capture.ksef_received",
             DocumentCapturePeppolReceived: "document_capture.peppol_received",
             FilingFailed: "filing.failed",
             FilingRejected: "filing.rejected",
@@ -49,6 +50,9 @@ export namespace SubscriptionsUpdateWebhooksRequest {
             ReportFailed: "report.failed",
             RevenueRecognitionModified: "revenue_recognition.modified",
             RevenueRecognitionPosted: "revenue_recognition.posted",
+            SaleInvoiceEinvoiceAccepted: "sale_invoice.einvoice_accepted",
+            SaleInvoiceEinvoiceFailed: "sale_invoice.einvoice_failed",
+            SaleInvoiceEinvoiceRejected: "sale_invoice.einvoice_rejected",
             SaleInvoiceEinvoiceSent: "sale_invoice.einvoice_sent",
             SaleInvoiceIssued: "sale_invoice.issued",
             SaleInvoicePaid: "sale_invoice.paid",

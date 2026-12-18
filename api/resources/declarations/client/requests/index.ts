@@ -100,6 +100,7 @@ export type { PlJpkV7MGenerateDeclarationsRequest } from "./PlJpkV7MGenerateDecl
 export type { PlKsefReceiptDeclarationsRequest } from "./PlKsefReceiptDeclarationsRequest.js";
 export type { PlKsefReceivedFetchDeclarationsRequest } from "./PlKsefReceivedFetchDeclarationsRequest.js";
 export type { PlKsefReceivedListDeclarationsRequest } from "./PlKsefReceivedListDeclarationsRequest.js";
+export type { PlKsefReceivedSyncDeclarationsRequest } from "./PlKsefReceivedSyncDeclarationsRequest.js";
 export type { PlPit11GenerateDeclarationsRequest } from "./PlPit11GenerateDeclarationsRequest.js";
 export type { PlVatUeGenerateDeclarationsRequest } from "./PlVatUeGenerateDeclarationsRequest.js";
 export type { PlZusDraComputeDeclarationsRequest } from "./PlZusDraComputeDeclarationsRequest.js";

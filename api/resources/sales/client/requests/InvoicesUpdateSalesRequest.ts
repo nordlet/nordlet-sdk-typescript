@@ -37,6 +37,8 @@ export interface InvoicesUpdateSalesRequest {
     /** The US state the sales tax is collected for, as an ISO 3166-2 code such as `US-CA` */
     salesTaxJurisdiction?: string | null;
     deliveryAddress?: InvoicesUpdateSalesRequest.DeliveryAddress | null;
+    /** The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422). */
+    advanceOrder?: InvoicesUpdateSalesRequest.AdvanceOrder | null;
     lines?: InvoicesUpdateSalesRequest.Lines.Item[];
 }
 
@@ -98,6 +100,30 @@ export namespace InvoicesUpdateSalesRequest {
         countryCode?: string | undefined;
         /** ISO 3166-2 code of the state, province or UK nation, such as US-CA or GB-SCT */
         subdivision?: string | undefined;
+    }
+
+    /**
+     * The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+     */
+    export interface AdvanceOrder {
+        lines: AdvanceOrder.Lines.Item[];
+    }
+
+    export namespace AdvanceOrder {
+        export type Lines = Lines.Item[];
+
+        export namespace Lines {
+            export interface Item {
+                description: string;
+                unit?: string | undefined;
+                quantity?: string | undefined;
+                unitPriceExclVat?: string | undefined;
+                netAmount: string;
+                vatAmount: string;
+                vatClassifierCode?: string | undefined;
+                vatRatePercent?: string | undefined;
+            }
+        }
     }
 
     export type Lines = Lines.Item[];
