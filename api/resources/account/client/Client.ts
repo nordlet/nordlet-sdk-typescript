@@ -4928,7 +4928,7 @@ export class AccountClient {
     }
 
     /**
-     * Convert `points` of the user's referral points into credit on their billing account at `rates.pointCents` per point, booked as an `adjustment` credit transaction; a billing account past its trial is set to active when the new balance allows. Refused with 422 when the user has fewer points than requested.
+     * Convert `points` of the user's referral points into credit on their billing account at `rates.pointCents` per point, booked as an `adjustment` credit transaction; the billing account is set to active when the new balance allows, also during its trial or free sandbox days, so usage is charged from the credit from then on. Refused with 422 when the user has fewer points than requested.
      *
      * @param {NordletApi.ReferralConvertAccountRequest} request
      * @param {AccountClient.RequestOptions} requestOptions - Request-specific configuration.
