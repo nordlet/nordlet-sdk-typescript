@@ -17,6 +17,7 @@ export type { ConsentAcceptAccountRequest } from "./ConsentAcceptAccountRequest.
 export type { DeleteAccountRequest } from "./DeleteAccountRequest.js";
 export { EmailChangeRequestAccountRequest } from "./EmailChangeRequestAccountRequest.js";
 export type { ExportAccountRequest } from "./ExportAccountRequest.js";
+export { FeedbackSubmitAccountRequest } from "./FeedbackSubmitAccountRequest.js";
 export { InvitesAcceptAccountRequest } from "./InvitesAcceptAccountRequest.js";
 export { InvitesCreateAccountRequest } from "./InvitesCreateAccountRequest.js";
 export type { InvitesGetAccountRequest } from "./InvitesGetAccountRequest.js";
@@ -34,6 +35,7 @@ export type { MembersTransferOwnershipAccountRequest } from "./MembersTransferOw
 export type { OauthAuthorizeApproveAccountRequest } from "./OauthAuthorizeApproveAccountRequest.js";
 export type { OauthAuthorizeDenyAccountRequest } from "./OauthAuthorizeDenyAccountRequest.js";
 export type { OauthAuthorizeDescribeAccountRequest } from "./OauthAuthorizeDescribeAccountRequest.js";
+export type { OauthProvidersAccountRequest } from "./OauthProvidersAccountRequest.js";
 export type { ProfileUpdateAccountRequest } from "./ProfileUpdateAccountRequest.js";
 export type { ReferralConvertAccountRequest } from "./ReferralConvertAccountRequest.js";
 export type { ReferralGetAccountRequest } from "./ReferralGetAccountRequest.js";

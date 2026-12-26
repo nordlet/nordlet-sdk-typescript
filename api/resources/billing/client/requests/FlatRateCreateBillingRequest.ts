@@ -7,6 +7,7 @@
 export interface FlatRateCreateBillingRequest {
     locale?: FlatRateCreateBillingRequest.Locale;
     plan?: FlatRateCreateBillingRequest.Plan;
+    interval?: FlatRateCreateBillingRequest.Interval;
     convertCompanyId?: string;
 }
 
@@ -54,4 +55,9 @@ export namespace FlatRateCreateBillingRequest {
         Invoicing: "invoicing",
     } as const;
     export type Plan = (typeof Plan)[keyof typeof Plan];
+    export const Interval = {
+        Month: "month",
+        Year: "year",
+    } as const;
+    export type Interval = (typeof Interval)[keyof typeof Interval];
 }

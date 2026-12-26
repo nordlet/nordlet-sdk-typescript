@@ -12,6 +12,10 @@ export interface LoginLinkRequestAccountRequest {
     acceptTerms?: boolean;
     acceptDpa?: boolean;
     referralCode?: string;
+    promoCode?: string;
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
     app?: LoginLinkRequestAccountRequest.App;
 }
 

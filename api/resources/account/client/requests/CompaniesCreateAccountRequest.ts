@@ -61,6 +61,8 @@ export interface CompaniesCreateAccountRequest {
     baseCurrency?: string;
     /** Sandbox companies hold test data and are purged immediately on delete; `companies/convert-to-live` turns one into a live company */
     isSandbox?: boolean;
+    /** When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately */
+    seedSampleData?: boolean;
     /** The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation) */
     cashBasis?: boolean;
 }
