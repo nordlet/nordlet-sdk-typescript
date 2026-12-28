@@ -105,6 +105,8 @@ export namespace RunsCreatePayrollResponse {
                     taxable: boolean;
                     paymentType?: string | undefined;
                     hours?: string | undefined;
+                    periodFrom?: string | undefined;
+                    periodTo?: string | undefined;
                 }
             }
 

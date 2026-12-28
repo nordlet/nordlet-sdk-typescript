@@ -57,6 +57,9 @@ export { GbVatObligationsListDeclarationsRequest } from "./GbVatObligationsListD
 export type { GbVatPaymentsListDeclarationsRequest } from "./GbVatPaymentsListDeclarationsRequest.js";
 export type { GbVatPenaltiesGetDeclarationsRequest } from "./GbVatPenaltiesGetDeclarationsRequest.js";
 export type { GbVatReturnsGetDeclarationsRequest } from "./GbVatReturnsGetDeclarationsRequest.js";
+export type { HuKivaPreviewDeclarationsRequest } from "./HuKivaPreviewDeclarationsRequest.js";
+export { HuTerminationCalculateDeclarationsRequest } from "./HuTerminationCalculateDeclarationsRequest.js";
+export { HuTerminationCertificatesDeclarationsRequest } from "./HuTerminationCertificatesDeclarationsRequest.js";
 export type { IeB1GenerateDeclarationsRequest } from "./IeB1GenerateDeclarationsRequest.js";
 export type { IeCt1GenerateDeclarationsRequest } from "./IeCt1GenerateDeclarationsRequest.js";
 export type { IeRtdGenerateDeclarationsRequest } from "./IeRtdGenerateDeclarationsRequest.js";

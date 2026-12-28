@@ -54,6 +54,8 @@ export namespace RunsCreatePayrollRequest {
                     taxable?: boolean | undefined;
                     paymentType?: string | undefined;
                     hours?: string | undefined;
+                    periodFrom?: string | undefined;
+                    periodTo?: string | undefined;
                 }
             }
 
