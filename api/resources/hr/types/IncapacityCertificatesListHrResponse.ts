@@ -21,8 +21,13 @@ export namespace IncapacityCertificatesListHrResponse {
             number: string;
             fromDate: string;
             toDate: string;
+            type: string | null;
             reason: string | null;
             notes: string | null;
+            referenceBaseOverride: string | null;
+            subrogation: boolean;
+            stateBenefitAmount: string | null;
+            priorLinkedCertId: string | null;
         }
     }
 }

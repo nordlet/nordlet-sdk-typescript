@@ -15,6 +15,11 @@ export interface IncapacityCertificatesCreateHrRequest {
     number: string;
     fromDate: string;
     toDate: string;
+    type?: string;
     reason?: string;
     notes?: string;
+    referenceBaseOverride?: string;
+    subrogation?: boolean;
+    stateBenefitAmount?: string;
+    priorLinkedCertId?: string;
 }

@@ -13,3 +13,4 @@ export { RunsListPayrollRequest } from "./RunsListPayrollRequest.js";
 export type { RunsReversePayrollRequest } from "./RunsReversePayrollRequest.js";
 export type { SchedulesCreatePayrollRequest } from "./SchedulesCreatePayrollRequest.js";
 export type { SchedulesListPayrollRequest } from "./SchedulesListPayrollRequest.js";
+export type { TerminationsCalculatePayrollRequest } from "./TerminationsCalculatePayrollRequest.js";

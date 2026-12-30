@@ -56,6 +56,7 @@ export namespace HuTerminationCalculateDeclarationsResponse {
         export namespace Item {
             export const Kind = {
                 Worked: "worked",
+                SickEmployer: "sick_employer",
                 Release: "release",
             } as const;
             export type Kind = (typeof Kind)[keyof typeof Kind];

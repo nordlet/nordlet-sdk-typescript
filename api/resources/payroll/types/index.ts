@@ -13,3 +13,4 @@ export * from "./RunsListPayrollResponse.js";
 export * from "./RunsReversePayrollResponse.js";
 export * from "./SchedulesCreatePayrollResponse.js";
 export * from "./SchedulesListPayrollResponse.js";
+export * from "./TerminationsCalculatePayrollResponse.js";

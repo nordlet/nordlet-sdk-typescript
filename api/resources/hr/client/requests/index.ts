@@ -19,7 +19,10 @@ export { EmployeesRecordsListHrRequest } from "./EmployeesRecordsListHrRequest.j
 export { EmployeesRecordsUpdateHrRequest } from "./EmployeesRecordsUpdateHrRequest.js";
 export { EmployeesUpdateHrRequest } from "./EmployeesUpdateHrRequest.js";
 export type { IncapacityCertificatesCreateHrRequest } from "./IncapacityCertificatesCreateHrRequest.js";
+export type { IncapacityCertificatesDeleteHrRequest } from "./IncapacityCertificatesDeleteHrRequest.js";
 export { IncapacityCertificatesListHrRequest } from "./IncapacityCertificatesListHrRequest.js";
+export type { IncapacityCertificatesTypesHrRequest } from "./IncapacityCertificatesTypesHrRequest.js";
+export type { IncapacityCertificatesUpdateHrRequest } from "./IncapacityCertificatesUpdateHrRequest.js";
 export type { LeaveBalancesListHrRequest } from "./LeaveBalancesListHrRequest.js";
 export type { LeaveBalancesSetHrRequest } from "./LeaveBalancesSetHrRequest.js";
 export type { PerDiemRatesCreateHrRequest } from "./PerDiemRatesCreateHrRequest.js";
