@@ -11,6 +11,7 @@ export interface HuTerminationCertificatesDeclarationsResponse {
     szabadsagElszamolas: HuTerminationCertificatesDeclarationsResponse.SzabadsagElszamolas;
     jarulekIgazolas: HuTerminationCertificatesDeclarationsResponse.JarulekIgazolas;
     letiltasiIgazolas: HuTerminationCertificatesDeclarationsResponse.LetiltasiIgazolas;
+    tartasiKotelezettsegAdatlap: HuTerminationCertificatesDeclarationsResponse.TartasiKotelezettsegAdatlap;
     html?: string | undefined;
     warnings: string[];
     source: string;
@@ -30,12 +31,21 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
         employer: FoglalkoztatasiIgazolas.Employer;
         employee: FoglalkoztatasiIgazolas.Employee;
         employment: FoglalkoztatasiIgazolas.Employment;
+        priorFourQuartersStart: string;
         priorFourQuarters: FoglalkoztatasiIgazolas.PriorFourQuarters.Item[];
         priorFourQuartersTotalBase: string;
         priorFourQuartersInsuredMonths: number;
+        terminationRemuneration: FoglalkoztatasiIgazolas.TerminationRemuneration;
         paternityLeaveDays: number;
+        priorEmployerPaternityLeaveDays: number;
         parentalLeaveDays: number;
+        priorEmployerParentalLeaveDays: number;
+        tbPayerSite: boolean;
+        tbPayerBenefits: FoglalkoztatasiIgazolas.TbPayerBenefits.Item[];
+        tbPayerDeclaration: string;
         unpaidLeaveOver30Days: number;
+        unpaidLeavePeriodsOver30Days: FoglalkoztatasiIgazolas.UnpaidLeavePeriodsOver30Days.Item[];
+        unpaidLeaveOver30Declaration: string;
         ytdSummary: FoglalkoztatasiIgazolas.YtdSummary;
     }
 
@@ -43,12 +53,28 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
         export interface Employer {
             name: string;
             taxNumber: string | null;
+            teaorCode: string | null;
             address: string | null;
+            predecessor: Employer.Predecessor | null;
+        }
+
+        export namespace Employer {
+            export interface Predecessor {
+                name: string;
+                address: string | null;
+                taxNumber: string | null;
+                periodFrom: string | null;
+                periodTo: string | null;
+                relationshipType: string | null;
+            }
         }
 
         export interface Employee {
             name: string;
+            birthName: string | null;
+            birthPlace: string | null;
             birthDate: string | null;
+            motherName: string | null;
             taxId: string | null;
             socialSecurityNumber: string | null;
             address: string | null;
@@ -56,6 +82,8 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
 
         export interface Employment {
             contractNo: string | null;
+            contractType: Employment.ContractType | null;
+            employmentTypeLabel: string;
             employmentCode: string;
             positionTitle: string | null;
             feor: string | null;
@@ -63,6 +91,14 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
             startDate: string | null;
             endDate: string;
             calendarDaysDuration: number | null;
+        }
+
+        export namespace Employment {
+            export const ContractType = {
+                Permanent: "permanent",
+                FixedTerm: "fixed_term",
+            } as const;
+            export type ContractType = (typeof ContractType)[keyof typeof ContractType];
         }
 
         export type PriorFourQuarters = PriorFourQuarters.Item[];
@@ -75,12 +111,54 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
             }
         }
 
+        export interface TerminationRemuneration {
+            baseWage: string | null;
+            absenceFee: string | null;
+            otherEntitlements: TerminationRemuneration.OtherEntitlements.Item[];
+            severanceAmount: string;
+        }
+
+        export namespace TerminationRemuneration {
+            export type OtherEntitlements = OtherEntitlements.Item[];
+
+            export namespace OtherEntitlements {
+                export interface Item {
+                    label: string;
+                    amount: string;
+                }
+            }
+        }
+
+        export type TbPayerBenefits = TbPayerBenefits.Item[];
+
+        export namespace TbPayerBenefits {
+            export interface Item {
+                kind: string;
+                from: string;
+                to: string;
+            }
+        }
+
+        export type UnpaidLeavePeriodsOver30Days = UnpaidLeavePeriodsOver30Days.Item[];
+
+        export namespace UnpaidLeavePeriodsOver30Days {
+            export interface Item {
+                from: string;
+                to: string;
+                ground: string | null;
+            }
+        }
+
         export interface YtdSummary {
             taxYear: number;
+            insurancePeriodStart: string | null;
+            insurancePeriodEnd: string | null;
             grossIncome: string;
             withheldSzja: string;
             contributionBase: string;
             withheldTb: string;
+            otherPeriodContributionBase: string;
+            otherPeriodWithheldTb: string;
             familyContributionRelief: string;
             payableTb: string;
         }
@@ -162,8 +240,39 @@ export namespace HuTerminationCertificatesDeclarationsResponse {
             export interface Item {
                 creditor: string;
                 caseNumber: string | null;
+                basis: string | null;
+                startDate: string | null;
                 monthlyAmount: string | null;
+                totalAwardedAmount: string | null;
+                deductedToDate: string | null;
                 remainingAmount: string | null;
+                beneficiaryBankAccount: string | null;
+            }
+        }
+    }
+
+    export interface TartasiKotelezettsegAdatlap {
+        hasObligations: boolean;
+        obligationCount: number;
+        items: TartasiKotelezettsegAdatlap.Items.Item[];
+        declaration: string;
+    }
+
+    export namespace TartasiKotelezettsegAdatlap {
+        export type Items = Items.Item[];
+
+        export namespace Items {
+            export interface Item {
+                decisionNumber: string;
+                courtName: string | null;
+                beneficiary: string;
+                beneficiaryBankAccount: string | null;
+                monthlyAmount: string | null;
+                totalAwardedAmount: string | null;
+                deductedToDate: string | null;
+                arrearsAmount: string | null;
+                startDate: string | null;
+                notes: string | null;
             }
         }
     }

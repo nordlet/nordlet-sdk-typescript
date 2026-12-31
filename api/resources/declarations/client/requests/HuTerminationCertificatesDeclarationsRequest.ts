@@ -11,12 +11,26 @@ export interface HuTerminationCertificatesDeclarationsRequest {
     terminationDate?: string;
     terminationType?: HuTerminationCertificatesDeclarationsRequest.TerminationType;
     taxYear?: number;
+    salaryChanges?: HuTerminationCertificatesDeclarationsRequest.SalaryChanges.Item[];
+    employerTeaorCode?: string;
+    predecessorEmployer?: HuTerminationCertificatesDeclarationsRequest.PredecessorEmployer;
+    employeeDetails?: HuTerminationCertificatesDeclarationsRequest.EmployeeDetails;
+    terminationWage?: string;
+    absenceFee?: string;
+    otherEntitlements?: HuTerminationCertificatesDeclarationsRequest.OtherEntitlements.Item[];
+    severanceAmount?: string;
     childrenUnder16?: number;
     disabledChildren?: number;
     paternityLeaveDays?: number;
+    priorEmployerPaternityLeaveDays?: number;
     parentalLeaveDays?: number;
+    priorEmployerParentalLeaveDays?: number;
+    tbPayerSite?: boolean;
+    tbPayerBenefits?: HuTerminationCertificatesDeclarationsRequest.TbPayerBenefits.Item[];
     unpaidLeaveOver30Days?: number;
+    unpaidLeavePeriodsOver30Days?: HuTerminationCertificatesDeclarationsRequest.UnpaidLeavePeriodsOver30Days.Item[];
     garnishments?: HuTerminationCertificatesDeclarationsRequest.Garnishments.Item[];
+    courtMaintenanceObligations?: HuTerminationCertificatesDeclarationsRequest.CourtMaintenanceObligations.Item[];
     includeHtml?: boolean;
 }
 
@@ -29,14 +43,89 @@ export namespace HuTerminationCertificatesDeclarationsRequest {
         FixedTermExpiry: "fixed_term_expiry",
     } as const;
     export type TerminationType = (typeof TerminationType)[keyof typeof TerminationType];
+    export type SalaryChanges = SalaryChanges.Item[];
+
+    export namespace SalaryChanges {
+        export interface Item {
+            effectiveFrom: string;
+            baseSalary: string;
+        }
+    }
+
+    export interface PredecessorEmployer {
+        name: string;
+        address?: string | undefined;
+        taxNumber?: string | undefined;
+        periodFrom?: string | undefined;
+        periodTo?: string | undefined;
+        relationshipType?: string | undefined;
+    }
+
+    export interface EmployeeDetails {
+        birthName?: string | undefined;
+        birthPlace?: string | undefined;
+        motherName?: string | undefined;
+    }
+
+    export type OtherEntitlements = OtherEntitlements.Item[];
+
+    export namespace OtherEntitlements {
+        export interface Item {
+            label: string;
+            amount: string;
+        }
+    }
+
+    export type TbPayerBenefits = TbPayerBenefits.Item[];
+
+    export namespace TbPayerBenefits {
+        export interface Item {
+            kind: string;
+            from: string;
+            to: string;
+        }
+    }
+
+    export type UnpaidLeavePeriodsOver30Days = UnpaidLeavePeriodsOver30Days.Item[];
+
+    export namespace UnpaidLeavePeriodsOver30Days {
+        export interface Item {
+            from: string;
+            to: string;
+            ground?: string | undefined;
+        }
+    }
+
     export type Garnishments = Garnishments.Item[];
 
     export namespace Garnishments {
         export interface Item {
             creditor: string;
             caseNumber?: string | undefined;
+            basis?: string | undefined;
+            startDate?: string | undefined;
             monthlyAmount?: string | undefined;
+            totalAwardedAmount?: string | undefined;
+            deductedToDate?: string | undefined;
             remainingAmount?: string | undefined;
+            beneficiaryBankAccount?: string | undefined;
+        }
+    }
+
+    export type CourtMaintenanceObligations = CourtMaintenanceObligations.Item[];
+
+    export namespace CourtMaintenanceObligations {
+        export interface Item {
+            decisionNumber: string;
+            courtName?: string | undefined;
+            beneficiary: string;
+            beneficiaryBankAccount?: string | undefined;
+            monthlyAmount?: string | undefined;
+            totalAwardedAmount?: string | undefined;
+            deductedToDate?: string | undefined;
+            arrearsAmount?: string | undefined;
+            startDate?: string | undefined;
+            notes?: string | undefined;
         }
     }
 }
